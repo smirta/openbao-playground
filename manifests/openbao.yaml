@@ -1,0 +1,63 @@
+global:
+  namespace: openbao
+  tlsDisable: true
+csi:
+  enabled: false
+injector:
+  enabled: false
+authDelegator:
+  enabled: false
+server:
+  affinity: null
+  podManagementPolicy: OrderedReady
+  resources:
+    requests:
+      memory: 1Gi
+      cpu: 500m
+    limits:
+      memory: 2Gi
+      cpu: 2000m
+  ha:
+    replicas: 5
+    enabled: true
+    raft:
+      enabled: true
+      config: |
+        ui = true
+        listener "tcp" {
+          address = "[::]:8200"
+          cluster_address = "[::]:8201"
+          tls_disable = "true"
+        telemetry {
+          unauthenticated_metrics_access = "true"
+        }
+        }
+        telemetry {
+          disable_hostname = true
+          prometheus_retention_time = "12h"
+        }
+          storage "raft" {
+            path = "/openbao/data"
+            retry_join {
+              # auto_join = "provider=k8s namespace=\"default\" label_selector=\"app.kubernetes.io/instance=openbao,component=server,openbao-active=true\""
+              # auto_join_scheme = "http"
+              leader_api_addr = "http://openbao-active:8200"
+            }
+
+        }
+        audit "file" "fluentbit" {
+              description = "Save audit logs as file which fluenbit-sidecar sends to Grafana Alloy."
+              options {
+                file_path       = "/openbao/logs/audit.log"
+              }
+        }
+
+
+        seal "static" {
+          current_key_id = "demo"
+          current_key = "52Md6gzWODG2bi6Y8J7/EdD13PED/D/7DOPKl1hTeKw="
+        }
+
+        service_registration "kubernetes" {}
+
+  updateStrategyType: RollingUpdate
