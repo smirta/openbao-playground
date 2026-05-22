@@ -1,31 +1,39 @@
+---
 namespaceOverride: "dex"
 
+service:
+  type: NodePort
+  ports:
+    http:
+      port: 5556
+      nodePort: 30000
+
 config:
-  issuer: http://dex.dex.svc.cluster.local:32000
+  issuer: http://dex.dex.svc.cluster.local:5556
   storage:
     type: memory
   web:
     http: 0.0.0.0:5556
 
   staticClients:
-  - id: openbao
-    redirectURIs:
-    - 'http://localhost:8200/callback'
-    - 'http://127.0.0.1:8200/ui/vault/auth/oidc/oidc/callback'
-    - 'http://openbao.openbao.cluster.local:8200'
-    name: 'OpenBao'
-    secret: ZXhhbXBsZS1hcHAtc2VjcmV0
+    - id: openbao
+      redirectURIs:
+        - 'http://localhost:8200/callback'
+        - 'http://127.0.0.1:8200/ui/vault/auth/oidc/oidc/callback'
+        - 'http://openbao.openbao.cluster.local:8200'
+      name: 'OpenBao'
+      secret: ZXhhbXBsZS1hcHAtc2VjcmV0
 
   enablePasswordDB: true
   staticPasswords:
-  - email: "admin@example.com"
-    # bcrypt hash of the string "password": $(echo password | htpasswd -BinC 10 admin | cut -d: -f2)
-    hash: "$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W"
-    username: "admin"
-    name: "Admin User"
-    emailVerified: true
-    preferredUsername: "admin"
-    groups:
-    - "team-a"
-    - "team-a/admins"
-    userID: "08a8684b-db88-4b73-90a9-3cd1661f5466"
+    - email: "admin@example.com"
+      # bcrypt hash of the string "password": $(echo password | htpasswd -BinC 10 admin | cut -d: -f2)
+      hash: "$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W"
+      username: "admin"
+      name: "Admin User"
+      emailVerified: true
+      preferredUsername: "admin"
+      groups:
+        - "team-a"
+        - "team-a/admins"
+      userID: "08a8684b-db88-4b73-90a9-3cd1661f5466"

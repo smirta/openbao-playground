@@ -1,12 +1,17 @@
+---
 global:
   namespace: openbao
   tlsDisable: true
+
 csi:
   enabled: false
+
 injector:
   enabled: false
+
 authDelegator:
   enabled: false
+
 server:
   affinity: null
   podManagementPolicy: OrderedReady
@@ -18,7 +23,7 @@ server:
       memory: 2Gi
       cpu: 2000m
   ha:
-    replicas: 5
+    replicas: 3
     enabled: true
     raft:
       enabled: true
@@ -61,3 +66,10 @@ server:
         service_registration "kubernetes" {}
 
   updateStrategyType: RollingUpdate
+
+ui:
+  enabled: true
+  publishNotReadyAddresses: false
+  activeOpenbaoPodOnly: true
+  serviceType: "NodePort"
+  serviceNodePort: 30001
