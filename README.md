@@ -17,8 +17,6 @@ OpenBao deployment for testing.
 - `docs/`
   - `architecture.md`
   - `usage.md`
-- `.gitignore`
-- `.github/workflows/ci.yml`
 
 ## Requirements
 
